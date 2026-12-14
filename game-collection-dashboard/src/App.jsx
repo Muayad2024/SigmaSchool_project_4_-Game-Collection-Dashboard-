@@ -3,7 +3,6 @@ import Game from './components/Game';
 import './App.css';
 
 function App() {
-  // 1 & 2 & 3: Create state with at least 3 games
   const [games, setGames] = useState([
     {
       id: 1,
@@ -35,9 +34,7 @@ function App() {
   const platforms = ["All", ...new Set(games.map(game => game.platform))];
 
   // Filter the games based on selection
-  const filteredGames = filterPlatform === "All" 
-    ? games 
-    : games.filter(game => game.platform === filterPlatform);
+  const filteredGames = filterPlatform === "All" ? games : games.filter(game => game.platform === filterPlatform);
 
   return (
     <div className="app-container">
@@ -54,7 +51,7 @@ function App() {
         <select 
           id="platform-filter"
           value={filterPlatform} 
-          onChange={(e) => setFilterPlatform(e.target.value)}
+          onChange={(e) => setFilterPlatform(e.target.value)}  // Here where I use the setter for the filter state
         >
           {platforms.map(platform => (
             <option key={platform} value={platform}>{platform}</option>
