@@ -9,7 +9,7 @@ function App() {
       id: 1,
       title: "The Legend of Zelda: Breath of the Wild",
       platform: "Nintendo Switch",
-      image: "https://upload.wikimedia.org/wikipedia/en/a/a9/The_Legend_of_Zelda_Breath_of_the_Wild_box_art.jpg",
+      image: "https://static0.srcdn.com/wordpress/wp-content/uploads/sharedimages/2025/02/zelda-breath-of-the-wild-cove.jpg?q=49&fit=contain&w=480&dpr=2",
       rating: 9.8
     },
     {
