@@ -3,7 +3,6 @@ import Game from './components/Game';
 import './App.css';
 
 function App() {
-  // Games State
   const [games, setGames] = useState([
     {
       id: 1,
@@ -26,7 +25,6 @@ function App() {
       image: "https://upload.wikimedia.org/wikipedia/en/c/cc/Hades_cover_art.jpg",
       rating: 9.2
     },
-    // --- New games added below ---
     {
       id: 4,
       title: "Elden Ring",
@@ -57,17 +55,17 @@ function App() {
     }
   ]);
 
-  // Filtering State
+  
   const [filterPlatform, setFilterPlatform] = useState("All");
 
-  // Filter the games based on selection
+  
   const filteredGames = filterPlatform === "All" ? games : games.filter(game => game.platform === filterPlatform);
 
   return (
     <div className="app-container">
       <header className="header">
         <h1 className="bitcount-grid-double-main">Game World</h1>
-        {/* 6: Display total number in top right */}
+    
         <div className="game-count">
           Total Games: {games.length}
         </div>
@@ -80,7 +78,6 @@ function App() {
           value={filterPlatform} 
           onChange={(e) => setFilterPlatform(e.target.value)}
         >
-          {/* Hardcoded options */}
           <option value="All">All</option>
           <option value="Nintendo Switch">Nintendo Switch</option>
           <option value="PlayStation 5">PlayStation 5</option>
@@ -89,7 +86,7 @@ function App() {
       </div>
 
       <main className="game-grid">
-        {/* 4: Display the Game component for each item */}
+        
         {filteredGames.length > 0 ? (
           filteredGames.map(game => (
             <Game 
