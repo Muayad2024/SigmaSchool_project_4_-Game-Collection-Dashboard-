@@ -25,6 +25,35 @@ function App() {
       platform: "PC",
       image: "https://upload.wikimedia.org/wikipedia/en/c/cc/Hades_cover_art.jpg",
       rating: 9.2
+    },
+    // --- New games added below ---
+    {
+      id: 4,
+      title: "Elden Ring",
+      platform: "PC",
+      image: "https://assets-prd.ignimgs.com/2021/06/12/elden-ring-button-03-1623460560664.jpg",
+      rating: 9.6
+    },
+    {
+      id: 5,
+      title: "Super Mario Odyssey",
+      platform: "Nintendo Switch",
+      image: "https://upload.wikimedia.org/wikipedia/en/8/8d/Super_Mario_Odyssey.jpg",
+      rating: 9.7
+    },
+    {
+      id: 6,
+      title: "The Last of Us Part II",
+      platform: "PlayStation 5",
+      image: "https://m.media-amazon.com/images/M/MV5BODIwYWZmYWMtYTliNC00YWQ5LTg5ZmEtNTZhNmUxNjdiMzNiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      rating: 9.3
+    },
+    {
+      id: 7,
+      title: "Hollow Knight",
+      platform: "PC",
+      image: "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/12/mixcollage-07-dec-2024-08-04-am-836.jpg",
+      rating: 9.1
     }
   ]);
 
@@ -37,7 +66,7 @@ function App() {
   return (
     <div className="app-container">
       <header className="header">
-        <h1>Game Collection</h1>
+        <h1 className="bitcount-grid-double-main">Game World</h1>
         {/* 6: Display total number in top right */}
         <div className="game-count">
           Total Games: {games.length}
@@ -51,7 +80,7 @@ function App() {
           value={filterPlatform} 
           onChange={(e) => setFilterPlatform(e.target.value)}
         >
-          {/* Hardcoded options instead of generating them dynamically */}
+          {/* Hardcoded options */}
           <option value="All">All</option>
           <option value="Nintendo Switch">Nintendo Switch</option>
           <option value="PlayStation 5">PlayStation 5</option>
