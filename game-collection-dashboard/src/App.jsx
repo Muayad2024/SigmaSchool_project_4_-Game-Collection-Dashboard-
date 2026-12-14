@@ -3,6 +3,7 @@ import Game from './components/Game';
 import './App.css';
 
 function App() {
+  // Games State
   const [games, setGames] = useState([
     {
       id: 1,
@@ -27,11 +28,8 @@ function App() {
     }
   ]);
 
-  // 5: State for filtering
+  // Filtering State
   const [filterPlatform, setFilterPlatform] = useState("All");
-
-  // Create a list of unique platforms for the dropdown
-  const platforms = ["All", ...new Set(games.map(game => game.platform))];
 
   // Filter the games based on selection
   const filteredGames = filterPlatform === "All" ? games : games.filter(game => game.platform === filterPlatform);
@@ -51,11 +49,13 @@ function App() {
         <select 
           id="platform-filter"
           value={filterPlatform} 
-          onChange={(e) => setFilterPlatform(e.target.value)}  // Here where I use the setter for the filter state
+          onChange={(e) => setFilterPlatform(e.target.value)}
         >
-          {platforms.map(platform => (
-            <option key={platform} value={platform}>{platform}</option>
-          ))}
+          {/* Hardcoded options instead of generating them dynamically */}
+          <option value="All">All</option>
+          <option value="Nintendo Switch">Nintendo Switch</option>
+          <option value="PlayStation 5">PlayStation 5</option>
+          <option value="PC">PC</option>
         </select>
       </div>
 
